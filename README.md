@@ -1,9 +1,9 @@
 <!-- BEGIN:AVATAR -->
-To be populated by generator-openapi-generator oag-file-spec-partials
+![Avatar](avatar.jpg)
 <!-- END:AVATAR -->
 
 <!-- BEGIN:BADGES -->
-To be populated by generator-openapi-generator oag-file-spec-partials
+[![Build Status](https://github.com/oapicf/prismlauncher-oldmcsnaps/actions/workflows/ci-workflow.yaml/badge.svg)](https://github.com/oapicf/prismlauncher-oldmcsnaps/actions/workflows/ci-workflow.yaml)
 <!-- END:BADGES -->
 
 Prism Launcher Old Minecraft Snapshots
@@ -56,7 +56,7 @@ Colophon
 --------
 
 <!-- BEGIN:BUILD_REPORTS -->
-To be populated by generator-openapi-generator oag-file-spec-partials
+* [API Documentation](https://oapicf.github.io/prismlauncher-oldmcsnaps/api/latest/)
 <!-- END:BUILD_REPORTS -->
 
 * [API Documentation](https://oapicf.github.io/prismlauncher-oldmcsnaps/api/latest/)
