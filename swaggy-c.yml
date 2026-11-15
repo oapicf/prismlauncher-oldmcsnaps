@@ -1,0 +1,30 @@
+---
+spec_uri: specification/prismlauncher-oldmcsnaps.yaml
+version: 0.9.0-pre.0
+contact:
+  name: OpenAPI Clients Factory
+  url: https://github.com/oapicf/prismlauncher-oldmcsnaps
+  email: blah+oapicf@cliffano.com
+scm:
+  git_user: oapicf
+  git_repo: prismlauncher-oldmcsnaps
+base_dir:
+  github_actions: /home/runner/work/prismlauncher-oldmcsnaps/prismlauncher-oldmcsnaps
+  local: /Users/cliffano/dev/workspace-oapicf/prismlauncher-oldmcsnaps
+  custom: >-
+    /home/runner/work/generator-openapi-generator/generator-openapi-generator/stage/prismlauncher-oldmcsnaps/
+generator:
+  component: oag-file-spec
+  inputs:
+    project_id: prismlauncher-oldmcsnaps
+    project_name: Prism Launcher Old Minecraft Snapshots
+    project_desc: >-
+      SDK-friendly OpenAPI description for PrismLauncher's old Minecraft snapshots
+      metadata and the corresponding archived Minecraft version JSON documents
+      hosted by Internet Archive.
+    author_name: OpenAPI Clients Factory
+    author_email: blah+oapicf@cliffano.com
+    author_url: https://github.com/oapicf
+    github_id: oapicf
+    github_repo: prismlauncher-oldmcsnaps
+    github_token_prefix: OAPICF
