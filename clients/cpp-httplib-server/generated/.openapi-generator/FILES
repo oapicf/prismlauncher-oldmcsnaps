@@ -1,0 +1,16 @@
+.openapi-generator-ignore
+CMakeLists.txt
+LICENSE
+README.md
+api/CppHttplibServerapiApi.cpp
+api/CppHttplibServerapiApi.h
+models/ArchivedMinecraftVersionInfo.cpp
+models/ArchivedMinecraftVersionInfo.h
+models/AssetIndex.cpp
+models/AssetIndex.h
+models/Library.cpp
+models/Library.h
+models/OldSnapshot.cpp
+models/OldSnapshot.h
+models/OldSnapshotsManifest.cpp
+models/OldSnapshotsManifest.h

@@ -1,0 +1,9 @@
+.openapi-generator-ignore
+ApiHelper.n4js
+ArchivedMinecraftVersionInfo.n4jsd
+AssetIndex.n4jsd
+DefaultApi.n4js
+Library.n4jsd
+OldSnapshot.n4jsd
+OldSnapshotsManifest.n4jsd
+README.md

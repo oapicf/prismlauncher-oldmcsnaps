@@ -1,0 +1,12 @@
+.openapi-generator-ignore
+OpenAPIClient/Package.swift
+OpenAPIClient/Sources/APIs/DefaultAPI.swift
+OpenAPIClient/Sources/Models/ArchivedMinecraftVersionInfo.swift
+OpenAPIClient/Sources/Models/AssetIndex.swift
+OpenAPIClient/Sources/Models/Library.swift
+OpenAPIClient/Sources/Models/OldSnapshot.swift
+OpenAPIClient/Sources/Models/OldSnapshotsManifest.swift
+OpenAPIClient/Sources/Private/AnyDecodable.swift
+OpenAPIClient/Sources/Private/OpenISO8601DateFormatter.swift
+OpenAPITransport/Package.swift
+OpenAPITransport/Sources/OpenAPITransport.swift

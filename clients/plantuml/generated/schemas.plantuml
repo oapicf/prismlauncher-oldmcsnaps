@@ -1,0 +1,50 @@
+@startuml
+
+title PrismLauncher Old Minecraft Snapshots Schemas Diagram
+
+entity ArchivedMinecraftVersionInfo {
+    id: String
+    type: String
+    time: String
+    releaseTime: String
+    assets: String
+    assetIndex: AssetIndex
+    mainClass: String
+    minecraftArguments: String
+    minimumLauncherVersion: Integer
+    libraries: List<Library>
+}
+
+entity AssetIndex {
+    id: String
+    sha1: String
+    size: Long
+    totalSize: Long
+    url: URI
+}
+
+entity Library {
+    name: String
+    downloads: Map
+    natives: Map
+    extract: Map
+    rules: List<Map>
+}
+
+entity OldSnapshot {
+    * id: String
+    * wiki: URI
+    * url: URI
+    * sha1: String
+    * size: Long
+    * jar: URI
+}
+
+entity OldSnapshotsManifest {
+    * old_snapshots: List<OldSnapshot>
+}
+
+
+OldSnapshotsManifest -- "0..*" OldSnapshot : old_snapshots
+
+@enduml

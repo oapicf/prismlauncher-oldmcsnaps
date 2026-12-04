@@ -1,0 +1,13 @@
+.openapi-generator-ignore
+README.md
+pom.xml
+src/gen/java/org/openapitools/api/DownloadApi.java
+src/gen/java/org/openapitools/api/PrismLauncherApi.java
+src/gen/java/org/openapitools/api/RestApplication.java
+src/gen/java/org/openapitools/api/RestResourceRoot.java
+src/gen/java/org/openapitools/model/ArchivedMinecraftVersionInfo.java
+src/gen/java/org/openapitools/model/AssetIndex.java
+src/gen/java/org/openapitools/model/Library.java
+src/gen/java/org/openapitools/model/OldSnapshot.java
+src/gen/java/org/openapitools/model/OldSnapshotsManifest.java
+src/main/openapi/openapi.yaml

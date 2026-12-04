@@ -1,0 +1,7 @@
+.openapi-generator-ignore
+API/Client/ArchivedMinecraftVersionInfo.js
+API/Client/AssetIndex.js
+API/Client/DefaultApi.js
+API/Client/Library.js
+API/Client/OldSnapshot.js
+API/Client/OldSnapshotsManifest.js

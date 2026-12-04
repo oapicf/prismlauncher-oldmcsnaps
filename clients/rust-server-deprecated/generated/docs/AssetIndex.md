@@ -1,0 +1,14 @@
+# AssetIndex
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **String** |  | [optional] [default to None]
+**sha1** | **String** |  | [optional] [default to None]
+**size** | **i64** |  | [optional] [default to None]
+**total_size** | **i64** |  | [optional] [default to None]
+**url** | **String** |  | [optional] [default to None]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

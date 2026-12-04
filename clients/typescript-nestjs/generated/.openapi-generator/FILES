@@ -1,0 +1,16 @@
+.gitignore
+.openapi-generator-ignore
+README.md
+api.module.ts
+api/api.ts
+api/default.service.ts
+configuration.ts
+git_push.sh
+index.ts
+model/archivedMinecraftVersionInfo.ts
+model/assetIndex.ts
+model/library.ts
+model/models.ts
+model/oldSnapshot.ts
+model/oldSnapshotsManifest.ts
+variables.ts

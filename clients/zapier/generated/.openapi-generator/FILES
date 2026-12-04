@@ -1,0 +1,14 @@
+.openapi-generator-ignore
+README.md
+apis/DefaultApi.js
+authentication.js
+index.js
+models/ArchivedMinecraftVersionInfo.js
+models/AssetIndex.js
+models/Library.js
+models/OldSnapshot.js
+models/OldSnapshotsManifest.js
+operations/actions.js
+package.json
+samples/DefaultApi.js
+utils/utils.js

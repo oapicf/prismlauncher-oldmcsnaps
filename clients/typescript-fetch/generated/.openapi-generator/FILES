@@ -1,0 +1,17 @@
+.openapi-generator-ignore
+apis/DefaultApi.ts
+apis/index.ts
+docs/ArchivedMinecraftVersionInfo.md
+docs/AssetIndex.md
+docs/DefaultApi.md
+docs/Library.md
+docs/OldSnapshot.md
+docs/OldSnapshotsManifest.md
+index.ts
+models/ArchivedMinecraftVersionInfo.ts
+models/AssetIndex.ts
+models/Library.ts
+models/OldSnapshot.ts
+models/OldSnapshotsManifest.ts
+models/index.ts
+runtime.ts

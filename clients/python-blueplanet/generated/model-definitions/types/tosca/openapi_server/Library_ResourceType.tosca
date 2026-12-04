@@ -1,0 +1,56 @@
+"$schema"   = "http://cyaninc.com/json-schemas/tosca-lite-v1/definition-module#"
+title       = "openapi_server Library"
+package     = openapi_server
+version     = "1.0"
+description = "Defines a Library"
+authors     = ["F. Bar (foo@bar.baz)"]
+
+imports {
+  Root = tosca.resourceTypes.Root
+}
+resourceTypes {
+
+  Library {
+    title = Library
+    description = Library
+    derivedFrom = Root
+    properties {
+        name {
+          type =  string
+          description = "Maven-style coordinate of the library."
+          optional = false
+        }
+        downloads {
+          # TODO
+          description = ""
+          optional = false
+        }
+        natives {
+          # TODO
+          description = ""
+          optional = false
+        }
+        extract {
+          # TODO
+          description = ""
+          optional = false
+        }
+        rules {
+          type = array
+          items.type =  
+          description = ""
+          optional = false
+        }
+    }
+  }
+}
+
+serviceTemplates {
+
+  Library {
+    title = Library
+    description = Library
+    implements = openapi_server.resourceTypes.Library
+
+  }
+}

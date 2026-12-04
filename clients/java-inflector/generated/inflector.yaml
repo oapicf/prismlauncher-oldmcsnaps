@@ -1,0 +1,16 @@
+controllerPackage: org.openapitools.controllers
+modelPackage:  org.openapitools.model
+swaggerUrl: ./src/main/openapi/openapi.yaml
+modelMappings:
+  # to enable explicit mappings, use this syntax:
+  DefinitionFromSwaggerSpecification: fully.qualified.path.to.Model
+  ArchivedMinecraftVersionInfo : org.openapitools.model.ArchivedMinecraftVersionInfo
+AssetIndex : org.openapitools.model.AssetIndex
+Library : org.openapitools.model.Library
+OldSnapshot : org.openapitools.model.OldSnapshot
+OldSnapshotsManifest : org.openapitools.model.OldSnapshotsManifest
+
+entityProcessors:
+  - json
+  - xml
+  - yaml

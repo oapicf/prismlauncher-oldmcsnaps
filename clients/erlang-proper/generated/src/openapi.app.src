@@ -1,0 +1,21 @@
+{ application, openapi
+, [ {description, "SDK-friendly OpenAPI description for PrismLauncher&#39;s old Minecraft snapshots metadata and the corresponding archived Minecraft version JSON documents hosted by Internet Archive."}
+  , {vsn, "0.1.0"}
+  , {registered, []}
+  , { applications
+    , [ kernel
+      , stdlib
+      , ssl
+      , jsx
+      ]
+    }
+  , { env
+    , [ {host, "http://raw.githubusercontent.com"}
+      , {basic_auth, {"admin", "admin"}}
+      ]
+    }
+  , {modules, []}
+  , {maintainers, []}
+  , {licenses, ["MIT"]}
+  , {links, ["https://github.com/oapicf/prismlauncher-oldmcsnaps"]}
+]}.

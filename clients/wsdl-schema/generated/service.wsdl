@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:schemas="http://localhost/soap/ServiceV1/model" xmlns:wsdl="http://localhost/soap/ServiceV1/service" targetNamespace="http://localhost/soap/ServiceV1/service" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xs:schema xmlns:tns="http://localhost/soap/ServiceV1/model" targetNamespace="http://localhost/soap/ServiceV1/model" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage" type="schemas:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage" />
+      <xs:element name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage" type="schemas:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage" />
+      <xs:element name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404">
+        <xs:annotation>
+          <xs:documentation>Archived version JSON not found</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage" type="schemas:GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage" />
+      <xs:element name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage" type="schemas:GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage" />
+      <xs:complexType name="ArchivedMinecraftVersionInfo">
+        <xs:annotation>
+          <xs:documentation>Minecraft launcher/version metadata archived by Internet Archive. Historical files vary by version, so this schema models the commonly useful launcher fields while allowing additional legacy fields.</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:string" />
+          <xs:element minOccurs="0" name="type" type="xs:string" />
+          <xs:element minOccurs="0" name="time" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Version timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" name="releaseTime" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Release timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" name="assets" type="xs:string" />
+          <xs:element minOccurs="0" name="assetIndex" type="xs:AssetIndex" />
+          <xs:element minOccurs="0" name="mainClass" type="xs:string" />
+          <xs:element minOccurs="0" name="minecraftArguments" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Legacy launcher argument template used by older version JSON files.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" name="minimumLauncherVersion" type="xs:integer" />
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="libraries" type="schemas:Library" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="AssetIndex">
+        <xs:annotation>
+          <xs:documentation>Reference to the Minecraft asset index used by the version.</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:string" />
+          <xs:element minOccurs="0" name="sha1" type="xs:string" />
+          <xs:element minOccurs="0" name="size">
+            <xs:simpleType>
+              <xs:restriction base="xs:long">
+                <xs:minInclusive value="0" />
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:element>
+          <xs:element minOccurs="0" name="totalSize">
+            <xs:simpleType>
+              <xs:restriction base="xs:long">
+                <xs:minInclusive value="0" />
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:element>
+          <xs:element minOccurs="0" name="url" type="xs:uRI" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Library">
+        <xs:annotation>
+          <xs:documentation>Library dependency of the Minecraft version. Legacy fields such as &#x60;natives&#x60;, &#x60;extract&#x60; and &#x60;rules&#x60; vary between versions and are kept loosely typed.</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="name" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Maven-style coordinate of the library.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="downloads" type="schemas:" />
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="natives" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="extract" type="schemas:" />
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="rules" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OldSnapshot">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="id" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>PrismLauncher&#39;s identifier for the Minecraft version.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="1" name="wiki" type="xs:uRI">
+            <xs:annotation>
+              <xs:documentation>Minecraft Wiki page for the version.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="1" name="url" type="xs:uRI">
+            <xs:annotation>
+              <xs:documentation>URL of the archived Minecraft version JSON. Use this value as the authoritative location of the version metadata; do not assume its filename can always be derived from &#x60;id&#x60;.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="1" name="sha1" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>SHA-1 digest of the archived client JAR.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="1" name="size">
+            <xs:simpleType>
+              <xs:annotation>
+                <xs:documentation>Size of the archived client JAR in bytes.</xs:documentation>
+              </xs:annotation>
+              <xs:restriction base="xs:long">
+                <xs:minInclusive value="0" />
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:element>
+          <xs:element minOccurs="1" name="jar" type="xs:uRI">
+            <xs:annotation>
+              <xs:documentation>Direct URL of the archived Minecraft client JAR.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="OldSnapshotsManifest">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="unbounded" name="old_snapshots" type="schemas:OldSnapshot" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="versionJsonId" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>Archive.org Minecraft-JSONs filename without the &#x60;.json&#x60; suffix. For example, &#x60;b1.9-pre3&#x60;.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="ArchivedMinecraftVersionInfo" type="schemas:ArchivedMinecraftVersionInfo">
+            <xs:annotation>
+              <xs:documentation>Archived Minecraft version metadata</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage" />
+      <xs:complexType name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage">
+        <xs:sequence>
+          <xs:element minOccurs="1" name="OldSnapshotsManifest" type="schemas:OldSnapshotsManifest">
+            <xs:annotation>
+              <xs:documentation>Old Minecraft snapshots manifest</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+  </types>
+  <message name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage">
+    <part name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage" element="schemas:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage" />
+  </message>
+  <message name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage">
+    <part name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage" element="schemas:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage" />
+  </message>
+  <message name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404">
+    <part name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404" element="schemas:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404" />
+  </message>
+  <message name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage">
+    <part name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage" element="schemas:GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage" />
+  </message>
+  <message name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage">
+    <part name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage" element="schemas:GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage" />
+  </message>
+  <portType name="ServiceV1_PortType">
+    <operation name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso">
+      <documentation>Returns the archived Minecraft launcher/version JSON for an old snapshot or pre-release. The value of versionJsonId should come from the basename of the &#x60;url&#x60; field in the PrismLauncher manifest rather than being derived from the manifest &#x60;id&#x60;, because the two are not always identical.</documentation>
+      <input message="wsdl:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_RequestMessage" />
+      <output message="wsdl:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_ResponseMessage">
+        <documentation>Archived Minecraft version metadata</documentation>
+      </output>
+      <fault name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404" message="wsdl:GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404">
+        <documentation>Archived version JSON not found</documentation>
+      </fault>
+    </operation>
+    <operation name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json">
+      <documentation>Returns PrismLauncher&#39;s curated list of old Minecraft snapshots and pre-releases. Each entry includes the canonical Archive.org version JSON URL and the archived client JAR URL.</documentation>
+      <input message="wsdl:GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_RequestMessage" />
+      <output message="wsdl:GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json_ResponseMessage">
+        <documentation>Old Minecraft snapshots manifest</documentation>
+      </output>
+    </operation>
+  </portType>
+  <binding name="ServiceV1_Binding" type="wsdl:ServiceV1_PortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+    <operation name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso">
+      <soap:operation soapAction="GetDownloadMinecraft-jsonsByVersionjsonid}.jso" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input>
+        <soap:body use="literal" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output>
+        <soap:body use="literal" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+      <fault name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404">
+        <soap:fault use="literal" name="GetDownloadMinecraft-jsonsByVersionjsonid}.jso_404" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </fault>
+    </operation>
+    <operation name="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json">
+      <soap:operation soapAction="GetPrismlauncherMetaMainMetaCommonMojang-minecraft-old-snapshots.json" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <input>
+        <soap:body use="literal" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </input>
+      <output>
+        <soap:body use="literal" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </output>
+    </operation>
+  </binding>
+  <service name="ServiceV1">
+    <documentation>SDK-friendly OpenAPI description for PrismLauncher&#39;s old Minecraft snapshots metadata and the corresponding archived Minecraft version JSON documents hosted by Internet Archive.</documentation>
+    <port name="default_Port" binding="wsdl:ServiceV1_Binding">
+      <soap:address location="http://localhost/soap/ServiceV1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" />
+    </port>
+  </service>
+</definitions>

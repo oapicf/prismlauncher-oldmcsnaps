@@ -1,0 +1,454 @@
+= PrismLauncher Old Minecraft Snapshots
+blah+oapicf@cliffano.com
+0.1.0
+:toc: left
+:numbered:
+:toclevels: 4
+:source-highlighter: highlightjs
+:keywords: openapi, rest, PrismLauncher Old Minecraft Snapshots
+:specDir: 
+:snippetDir: 
+:generator-template: v1 2019-12-20
+:info-url: https://github.com/oapicf/prismlauncher-oldmcsnaps
+:app-name: PrismLauncher Old Minecraft Snapshots
+
+[abstract]
+.Abstract
+SDK-friendly OpenAPI description for PrismLauncher's old Minecraft snapshots metadata and the corresponding archived Minecraft version JSON documents hosted by Internet Archive.
+
+
+// markup not found, no include::{specDir}intro.adoc[opts=optional]
+
+
+
+== Endpoints
+
+
+[.Default]
+=== Default
+
+
+[.getArchivedMinecraftVersionInfo]
+==== getArchivedMinecraftVersionInfo
+
+`GET /download/Minecraft-JSONs/{versionJsonId}.json`
+
+Get archived Minecraft version info
+
+===== Description
+
+Returns the archived Minecraft launcher/version JSON for an old snapshot or pre-release. The value of versionJsonId should come from the basename of the `url` field in the PrismLauncher manifest rather than being derived from the manifest `id`, because the two are not always identical.
+
+
+// markup not found, no include::{specDir}download/Minecraft-JSONs/\{versionJsonId\}.json/GET/spec.adoc[opts=optional]
+
+
+
+===== Parameters
+
+====== Path Parameters
+
+[cols="2,3,1,1,1"]
+|===
+|Name| Description| Required| Default| Pattern
+
+| versionJsonId
+| Archive.org Minecraft-JSONs filename without the &#x60;.json&#x60; suffix. For example, &#x60;b1.9-pre3&#x60;. 
+| X
+| null
+| 
+
+|===
+
+
+
+
+
+
+===== Return Type
+
+<<ArchivedMinecraftVersionInfo>>
+
+
+===== Content Type
+
+* application/json
+
+===== Responses
+
+.HTTP Response Codes
+[cols="2,3,1"]
+|===
+| Code | Message | Datatype
+
+
+| 200
+| Archived Minecraft version metadata
+|  <<ArchivedMinecraftVersionInfo>>
+
+
+| 404
+| Archived version JSON not found
+|  <<>>
+
+|===
+
+===== Samples
+
+
+// markup not found, no include::{snippetDir}download/Minecraft-JSONs/\{versionJsonId\}.json/GET/http-request.adoc[opts=optional]
+
+
+// markup not found, no include::{snippetDir}download/Minecraft-JSONs/\{versionJsonId\}.json/GET/http-response.adoc[opts=optional]
+
+
+
+// file not found, no * wiremock data link :download/Minecraft-JSONs/{versionJsonId}.json/GET/GET.json[]
+
+
+ifdef::internal-generation[]
+===== Implementation
+
+// markup not found, no include::{specDir}download/Minecraft-JSONs/\{versionJsonId\}.json/GET/implementation.adoc[opts=optional]
+
+
+endif::internal-generation[]
+
+
+[.getOldMinecraftSnapshots]
+==== getOldMinecraftSnapshots
+
+`GET /PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json`
+
+Get old Minecraft snapshots manifest
+
+===== Description
+
+Returns PrismLauncher's curated list of old Minecraft snapshots and pre-releases. Each entry includes the canonical Archive.org version JSON URL and the archived client JAR URL.
+
+
+// markup not found, no include::{specDir}PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json/GET/spec.adoc[opts=optional]
+
+
+
+===== Parameters
+
+
+
+
+
+
+
+===== Return Type
+
+<<OldSnapshotsManifest>>
+
+
+===== Content Type
+
+* application/json
+
+===== Responses
+
+.HTTP Response Codes
+[cols="2,3,1"]
+|===
+| Code | Message | Datatype
+
+
+| 200
+| Old Minecraft snapshots manifest
+|  <<OldSnapshotsManifest>>
+
+|===
+
+===== Samples
+
+
+// markup not found, no include::{snippetDir}PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json/GET/http-request.adoc[opts=optional]
+
+
+// markup not found, no include::{snippetDir}PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json/GET/http-response.adoc[opts=optional]
+
+
+
+// file not found, no * wiremock data link :PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json/GET/GET.json[]
+
+
+ifdef::internal-generation[]
+===== Implementation
+
+// markup not found, no include::{specDir}PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json/GET/implementation.adoc[opts=optional]
+
+
+endif::internal-generation[]
+
+
+[#models]
+== Models
+
+
+[#ArchivedMinecraftVersionInfo]
+=== _ArchivedMinecraftVersionInfo_ 
+
+Minecraft launcher/version metadata archived by Internet Archive. Historical files vary by version, so this schema models the commonly useful launcher fields while allowing additional legacy fields.
+
+
+[.fields-ArchivedMinecraftVersionInfo]
+[cols="2,1,1,2,4,1"]
+|===
+| Field Name| Required| Nullable | Type| Description | Format
+
+| id
+| 
+| 
+|   String  
+| 
+|     
+
+| type
+| 
+| 
+|   String  
+| 
+|     
+
+| time
+| 
+| 
+|   String  
+| Version timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string.
+|     
+
+| releaseTime
+| 
+| 
+|   String  
+| Release timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string.
+|     
+
+| assets
+| 
+| 
+|   String  
+| 
+|     
+
+| assetIndex
+| 
+| 
+|   AssetIndex  
+| 
+|     
+
+| mainClass
+| 
+| 
+|   String  
+| 
+|     
+
+| minecraftArguments
+| 
+| 
+|   String  
+| Legacy launcher argument template used by older version JSON files.
+|     
+
+| minimumLauncherVersion
+| 
+| 
+|   Integer  
+| 
+|     
+
+| libraries
+| 
+| 
+|   List   of <<Library>>
+| 
+|     
+
+|===
+
+
+
+[#AssetIndex]
+=== _AssetIndex_ 
+
+Reference to the Minecraft asset index used by the version.
+
+
+[.fields-AssetIndex]
+[cols="2,1,1,2,4,1"]
+|===
+| Field Name| Required| Nullable | Type| Description | Format
+
+| id
+| 
+| 
+|   String  
+| 
+|     
+
+| sha1
+| 
+| 
+|   String  
+| 
+|     
+
+| size
+| 
+| 
+|   Long  
+| 
+| int64    
+
+| totalSize
+| 
+| 
+|   Long  
+| 
+| int64    
+
+| url
+| 
+| 
+|   URI  
+| 
+| uri    
+
+|===
+
+
+
+[#Library]
+=== _Library_ 
+
+Library dependency of the Minecraft version. Legacy fields such as &#x60;natives&#x60;, &#x60;extract&#x60; and &#x60;rules&#x60; vary between versions and are kept loosely typed.
+
+
+[.fields-Library]
+[cols="2,1,1,2,4,1"]
+|===
+| Field Name| Required| Nullable | Type| Description | Format
+
+| name
+| 
+| 
+|   String  
+| Maven-style coordinate of the library.
+|     
+
+| downloads
+| 
+| 
+|   Map   of <<AnyType>>
+| 
+|     
+
+| natives
+| 
+| 
+|   Map   of <<string>>
+| 
+|     
+
+| extract
+| 
+| 
+|   Map   of <<AnyType>>
+| 
+|     
+
+| rules
+| 
+| 
+|   List   of <<map>>
+| 
+|     
+
+|===
+
+
+
+[#OldSnapshot]
+=== _OldSnapshot_ 
+
+
+
+
+[.fields-OldSnapshot]
+[cols="2,1,1,2,4,1"]
+|===
+| Field Name| Required| Nullable | Type| Description | Format
+
+| id
+| X
+| 
+|   String  
+| PrismLauncher&#39;s identifier for the Minecraft version.
+|     
+
+| wiki
+| X
+| 
+|   URI  
+| Minecraft Wiki page for the version.
+| uri    
+
+| url
+| X
+| 
+|   URI  
+| URL of the archived Minecraft version JSON. Use this value as the authoritative location of the version metadata; do not assume its filename can always be derived from &#x60;id&#x60;.
+| uri    
+
+| sha1
+| X
+| 
+|   String  
+| SHA-1 digest of the archived client JAR.
+|     
+
+| size
+| X
+| 
+|   Long  
+| Size of the archived client JAR in bytes.
+| int64    
+
+| jar
+| X
+| 
+|   URI  
+| Direct URL of the archived Minecraft client JAR.
+| uri    
+
+|===
+
+
+
+[#OldSnapshotsManifest]
+=== _OldSnapshotsManifest_ 
+
+
+
+
+[.fields-OldSnapshotsManifest]
+[cols="2,1,1,2,4,1"]
+|===
+| Field Name| Required| Nullable | Type| Description | Format
+
+| old_snapshots
+| X
+| 
+|   List   of <<OldSnapshot>>
+| 
+|     
+
+|===
+
+
+

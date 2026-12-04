@@ -1,0 +1,37 @@
+"$schema"   = "http://cyaninc.com/json-schemas/tosca-lite-v1/definition-module#"
+title       = "openapi_server OldSnapshotsManifest"
+package     = openapi_server
+version     = "1.0"
+description = "Defines a OldSnapshotsManifest"
+authors     = ["F. Bar (foo@bar.baz)"]
+
+imports {
+  Root = tosca.resourceTypes.Root
+  OldSnapshot = openapi_server.resourceTypes.OldSnapshot
+}
+resourceTypes {
+
+  OldSnapshotsManifest {
+    title = OldSnapshotsManifest
+    description = OldSnapshotsManifest
+    derivedFrom = Root
+    properties {
+        old_snapshots {
+          type = array
+          items.type = OldSnapshot
+          description = ""
+          optional = true
+        }
+    }
+  }
+}
+
+serviceTemplates {
+
+  OldSnapshotsManifest {
+    title = OldSnapshotsManifest
+    description = OldSnapshotsManifest
+    implements = openapi_server.resourceTypes.OldSnapshotsManifest
+
+  }
+}

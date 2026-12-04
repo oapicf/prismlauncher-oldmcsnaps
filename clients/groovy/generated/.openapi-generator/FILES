@@ -1,0 +1,10 @@
+.openapi-generator-ignore
+README.md
+build.gradle
+src/main/groovy/org/openapitools/api/ApiUtils.groovy
+src/main/groovy/org/openapitools/api/DefaultApi.groovy
+src/main/groovy/org/openapitools/model/ArchivedMinecraftVersionInfo.groovy
+src/main/groovy/org/openapitools/model/AssetIndex.groovy
+src/main/groovy/org/openapitools/model/Library.groovy
+src/main/groovy/org/openapitools/model/OldSnapshot.groovy
+src/main/groovy/org/openapitools/model/OldSnapshotsManifest.groovy

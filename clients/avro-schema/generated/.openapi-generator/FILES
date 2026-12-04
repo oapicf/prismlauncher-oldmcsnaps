@@ -1,0 +1,6 @@
+.openapi-generator-ignore
+ArchivedMinecraftVersionInfo.avsc
+AssetIndex.avsc
+Library.avsc
+OldSnapshot.avsc
+OldSnapshotsManifest.avsc

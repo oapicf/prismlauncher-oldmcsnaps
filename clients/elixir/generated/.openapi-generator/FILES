@@ -1,0 +1,17 @@
+.formatter.exs
+.gitignore
+.openapi-generator-ignore
+README.md
+config/config.exs
+config/runtime.exs
+lib/prism_launcher_old_minecraft_snapshots/api/default.ex
+lib/prism_launcher_old_minecraft_snapshots/connection.ex
+lib/prism_launcher_old_minecraft_snapshots/deserializer.ex
+lib/prism_launcher_old_minecraft_snapshots/model/archived_minecraft_version_info.ex
+lib/prism_launcher_old_minecraft_snapshots/model/asset_index.ex
+lib/prism_launcher_old_minecraft_snapshots/model/library.ex
+lib/prism_launcher_old_minecraft_snapshots/model/old_snapshot.ex
+lib/prism_launcher_old_minecraft_snapshots/model/old_snapshots_manifest.ex
+lib/prism_launcher_old_minecraft_snapshots/request_builder.ex
+mix.exs
+test/test_helper.exs

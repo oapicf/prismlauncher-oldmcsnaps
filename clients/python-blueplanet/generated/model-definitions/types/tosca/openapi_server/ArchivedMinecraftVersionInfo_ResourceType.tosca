@@ -1,0 +1,83 @@
+"$schema"   = "http://cyaninc.com/json-schemas/tosca-lite-v1/definition-module#"
+title       = "openapi_server ArchivedMinecraftVersionInfo"
+package     = openapi_server
+version     = "1.0"
+description = "Defines a ArchivedMinecraftVersionInfo"
+authors     = ["F. Bar (foo@bar.baz)"]
+
+imports {
+  Root = tosca.resourceTypes.Root
+  AssetIndex = openapi_server.resourceTypes.AssetIndex
+  Library = openapi_server.resourceTypes.Library
+}
+resourceTypes {
+
+  ArchivedMinecraftVersionInfo {
+    title = ArchivedMinecraftVersionInfo
+    description = ArchivedMinecraftVersionInfo
+    derivedFrom = Root
+    properties {
+        id {
+          type =  string
+          description = ""
+          optional = false
+        }
+        type {
+          type =  string
+          description = ""
+          optional = false
+        }
+        time {
+          type =  string
+          description = "Version timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string."
+          optional = false
+        }
+        release_time {
+          type =  string
+          description = "Release timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string."
+          optional = false
+        }
+        assets {
+          type =  string
+          description = ""
+          optional = false
+        }
+        asset_index {
+          type = AssetIndex
+          description = ""
+          optional = false
+        }
+        main_class {
+          type =  string
+          description = ""
+          optional = false
+        }
+        minecraft_arguments {
+          type =  string
+          description = "Legacy launcher argument template used by older version JSON files."
+          optional = false
+        }
+        minimum_launcher_version {
+          type =  integer
+          description = ""
+          optional = false
+        }
+        libraries {
+          type = array
+          items.type = Library
+          description = ""
+          optional = false
+        }
+    }
+  }
+}
+
+serviceTemplates {
+
+  ArchivedMinecraftVersionInfo {
+    title = ArchivedMinecraftVersionInfo
+    description = ArchivedMinecraftVersionInfo
+    implements = openapi_server.resourceTypes.ArchivedMinecraftVersionInfo
+
+  }
+}

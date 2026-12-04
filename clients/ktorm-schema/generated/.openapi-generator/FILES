@@ -1,0 +1,15 @@
+.openapi-generator-ignore
+README.md
+build.gradle
+docs/ArchivedMinecraftVersionInfo.md
+docs/AssetIndex.md
+docs/Library.md
+docs/OldSnapshot.md
+docs/OldSnapshotsManifest.md
+ktorm_schema.sql
+settings.gradle
+src/main/kotlin/org/openapitools/database/models/ArchivedMinecraftVersionInfo.kt
+src/main/kotlin/org/openapitools/database/models/AssetIndex.kt
+src/main/kotlin/org/openapitools/database/models/Library.kt
+src/main/kotlin/org/openapitools/database/models/OldSnapshot.kt
+src/main/kotlin/org/openapitools/database/models/OldSnapshotsManifest.kt

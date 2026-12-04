@@ -1,0 +1,11 @@
+## DefaultApi
+
+### Get archived Minecraft version info
+## Get archived Minecraft version info
+GET https://raw.githubusercontent.com/download/Minecraft-JSONs/{{versionJsonId}}.json
+Accept: application/json
+
+### Get old Minecraft snapshots manifest
+## Get old Minecraft snapshots manifest
+GET https://raw.githubusercontent.com/PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json
+Accept: application/json

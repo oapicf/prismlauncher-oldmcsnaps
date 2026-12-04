@@ -1,0 +1,14 @@
+.openapi-generator-ignore
+README.md
+pom.xml
+src/main/java/org/openapitools/vertxweb/server/ApiResponse.java
+src/main/java/org/openapitools/vertxweb/server/HttpServerVerticle.java
+src/main/java/org/openapitools/vertxweb/server/api/DefaultApi.java
+src/main/java/org/openapitools/vertxweb/server/api/DefaultApiHandler.java
+src/main/java/org/openapitools/vertxweb/server/api/DefaultApiImpl.java
+src/main/java/org/openapitools/vertxweb/server/model/ArchivedMinecraftVersionInfo.java
+src/main/java/org/openapitools/vertxweb/server/model/AssetIndex.java
+src/main/java/org/openapitools/vertxweb/server/model/Library.java
+src/main/java/org/openapitools/vertxweb/server/model/OldSnapshot.java
+src/main/java/org/openapitools/vertxweb/server/model/OldSnapshotsManifest.java
+src/main/resources/openapi.yaml

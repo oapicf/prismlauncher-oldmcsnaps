@@ -1,0 +1,61 @@
+"$schema"   = "http://cyaninc.com/json-schemas/tosca-lite-v1/definition-module#"
+title       = "openapi_server OldSnapshot"
+package     = openapi_server
+version     = "1.0"
+description = "Defines a OldSnapshot"
+authors     = ["F. Bar (foo@bar.baz)"]
+
+imports {
+  Root = tosca.resourceTypes.Root
+  import re = openapi_server.resourceTypes.import re
+}
+resourceTypes {
+
+  OldSnapshot {
+    title = OldSnapshot
+    description = OldSnapshot
+    derivedFrom = Root
+    properties {
+        id {
+          type =  string
+          description = "PrismLauncher&#39;s identifier for the Minecraft version."
+          optional = true
+        }
+        wiki {
+          type =  string
+          description = "Minecraft Wiki page for the version."
+          optional = true
+        }
+        url {
+          type =  string
+          description = "URL of the archived Minecraft version JSON. Use this value as the authoritative location of the version metadata; do not assume its filename can always be derived from &#x60;id&#x60;."
+          optional = true
+        }
+        sha1 {
+          type =  string
+          description = "SHA-1 digest of the archived client JAR."
+          optional = true
+        }
+        size {
+          type =  integer
+          description = "Size of the archived client JAR in bytes."
+          optional = true
+        }
+        jar {
+          type =  string
+          description = "Direct URL of the archived Minecraft client JAR."
+          optional = true
+        }
+    }
+  }
+}
+
+serviceTemplates {
+
+  OldSnapshot {
+    title = OldSnapshot
+    description = OldSnapshot
+    implements = openapi_server.resourceTypes.OldSnapshot
+
+  }
+}

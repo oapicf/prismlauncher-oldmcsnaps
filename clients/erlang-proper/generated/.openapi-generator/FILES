@@ -1,0 +1,16 @@
+.openapi-generator-ignore
+README.md
+rebar.config
+src/model/openapi_archived_minecraft_version_info.erl
+src/model/openapi_asset_index.erl
+src/model/openapi_library.erl
+src/model/openapi_old_snapshot.erl
+src/model/openapi_old_snapshots_manifest.erl
+src/openapi.app.src
+src/openapi.hrl
+src/openapi_api.erl
+src/openapi_gen.erl
+src/openapi_statem.erl
+src/openapi_statem.hrl
+src/openapi_utils.erl
+test/prop_openapi.erl

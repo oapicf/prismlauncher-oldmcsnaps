@@ -1,0 +1,26 @@
+{
+  "type": "form",
+  "version": "2.0",
+  "cells": [{
+    "label": "General",
+    "children": [
+      {"model": "label"},
+      {"model": "description"}
+    ]
+  },{
+    "label": "Details",
+    "model": "properties",
+    "children": [
+      {"model": "id" },
+      {"model": "type" },
+      {"model": "time" },
+      {"model": "release_time" },
+      {"model": "assets" },
+      {"model": "asset_index" },
+      {"model": "main_class" },
+      {"model": "minecraft_arguments" },
+      {"model": "minimum_launcher_version" },
+      {"model": "libraries" },
+    ]
+  }]
+}

@@ -1,0 +1,13 @@
+.gitignore
+.openapi-generator-ignore
+src/apis/DefaultApi.ts
+src/apis/index.ts
+src/index.ts
+src/models/ArchivedMinecraftVersionInfo.ts
+src/models/AssetIndex.ts
+src/models/Library.ts
+src/models/OldSnapshot.ts
+src/models/OldSnapshotsManifest.ts
+src/models/index.ts
+src/runtime.ts
+tsconfig.json

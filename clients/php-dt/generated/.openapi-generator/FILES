@@ -1,0 +1,14 @@
+.gitignore
+.openapi-generator-ignore
+README.md
+composer.json
+src/App/ApiClient.php
+src/App/ApiClientFactory.php
+src/App/DTO/ArchivedMinecraftVersionInfo.php
+src/App/DTO/AssetIndex.php
+src/App/DTO/Collection.php
+src/App/DTO/Collection1.php
+src/App/DTO/GetArchivedMinecraftVersionInfoParameterData.php
+src/App/DTO/Library.php
+src/App/DTO/OldSnapshot.php
+src/App/DTO/OldSnapshotsManifest.php

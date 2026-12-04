@@ -1,0 +1,7 @@
+.openapi-generator-ignore
+README.md
+Setup.hs
+lib/PrismLauncherOldMinecraftSnapshots/API.hs
+lib/PrismLauncherOldMinecraftSnapshots/Types.hs
+prismlauncher-old-minecraft-snapshots.cabal
+stack.yaml

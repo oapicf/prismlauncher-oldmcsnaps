@@ -1,0 +1,13 @@
+.openapi-generator-ignore
+README.md
+config.nim
+openapiclient.nim
+openapiclient/apis/api_default.nim
+openapiclient/models/model_any_type.nim
+openapiclient/models/model_archived_minecraft_version_info.nim
+openapiclient/models/model_asset_index.nim
+openapiclient/models/model_library.nim
+openapiclient/models/model_object.nim
+openapiclient/models/model_old_snapshot.nim
+openapiclient/models/model_old_snapshots_manifest.nim
+sample_client.nim

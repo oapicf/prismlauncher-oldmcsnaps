@@ -1,0 +1,13 @@
+.openapi-generator-ignore
+README.md
+apis/DefaultApi.gd
+apis/DefaultApi.md
+core/ApiBee.gd
+core/ApiConfig.gd
+core/ApiError.gd
+core/ApiResponse.gd
+models/ArchivedMinecraftVersionInfo.gd
+models/AssetIndex.gd
+models/Library.gd
+models/OldSnapshot.gd
+models/OldSnapshotsManifest.gd

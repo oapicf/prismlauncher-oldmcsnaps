@@ -1,0 +1,8 @@
+.openapi-generator-ignore
+Apis/DefaultApi.md
+Models/ArchivedMinecraftVersionInfo.md
+Models/AssetIndex.md
+Models/Library.md
+Models/OldSnapshot.md
+Models/OldSnapshotsManifest.md
+README.md

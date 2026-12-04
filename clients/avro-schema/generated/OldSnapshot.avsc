@@ -1,0 +1,39 @@
+{
+  "namespace": "model",
+  "type": "record",
+  "doc": "",
+  "name": "OldSnapshot",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "doc": "PrismLauncher's identifier for the Minecraft version."
+    },
+    {
+      "name": "wiki",
+      "type": "model.URI",
+      "doc": "Minecraft Wiki page for the version."
+    },
+    {
+      "name": "url",
+      "type": "model.URI",
+      "doc": "URL of the archived Minecraft version JSON. Use this value as the authoritative location of the version metadata; do not assume its filename can always be derived from `id`."
+    },
+    {
+      "name": "sha1",
+      "type": "string",
+      "doc": "SHA-1 digest of the archived client JAR."
+    },
+    {
+      "name": "size",
+      "type": "long",
+      "doc": "Size of the archived client JAR in bytes."
+    },
+    {
+      "name": "jar",
+      "type": "model.URI",
+      "doc": "Direct URL of the archived Minecraft client JAR."
+    }
+  ]
+
+}

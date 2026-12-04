@@ -1,0 +1,16 @@
+.ocamlformat
+.openapi-generator-ignore
+README.md
+dune
+dune-project
+openapi.opam
+src/apis/default_api.ml
+src/apis/default_api.mli
+src/models/archived_minecraft_version_info.ml
+src/models/asset_index.ml
+src/models/library.ml
+src/models/old_snapshot.ml
+src/models/old_snapshots_manifest.ml
+src/support/enums.ml
+src/support/jsonSupport.ml
+src/support/request.ml

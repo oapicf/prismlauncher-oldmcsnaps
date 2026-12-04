@@ -1,0 +1,17 @@
+{
+  "namespace": "model",
+  "type": "record",
+  "doc": "",
+  "name": "OldSnapshotsManifest",
+  "fields": [
+    {
+      "name": "old_snapshots",
+      "type": {
+        "type": "array",
+        "items": "model.OldSnapshot"
+      },
+      "doc": ""
+    }
+  ]
+
+}

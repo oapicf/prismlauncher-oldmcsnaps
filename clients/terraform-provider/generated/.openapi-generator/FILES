@@ -1,0 +1,17 @@
+.gitignore
+.openapi-generator-ignore
+GNUmakefile
+README.md
+examples/provider/provider.tf
+go.mod
+internal/client/client.go
+internal/client/model_archived_minecraft_version_info.go
+internal/client/model_asset_index.go
+internal/client/model_library.go
+internal/client/model_old_snapshot.go
+internal/client/model_old_snapshots_manifest.go
+internal/provider/default_data_source.go
+internal/provider/default_model.go
+internal/provider/default_resource.go
+internal/provider/provider.go
+main.go

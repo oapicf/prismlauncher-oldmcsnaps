@@ -1,0 +1,12 @@
+.openapi-generator-ignore
+Dockerfile
+README.md
+_client.sh
+client.sh
+client.sh.bash-completion
+docs/ArchivedMinecraftVersionInfo.md
+docs/AssetIndex.md
+docs/DefaultApi.md
+docs/Library.md
+docs/OldSnapshot.md
+docs/OldSnapshotsManifest.md

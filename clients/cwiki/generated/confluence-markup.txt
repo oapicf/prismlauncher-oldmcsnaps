@@ -1,0 +1,173 @@
+h1. PrismLauncher Old Minecraft Snapshots
+
+SDK-friendly OpenAPI description for PrismLauncher's old Minecraft snapshots metadata and the corresponding archived Minecraft version JSON documents hosted by Internet Archive.
+
+*Version:* 0.1.0
+
+----
+
+{expand:Table of Contents - Click to expand}
+{toc:printable=true|style=square|minLevel=2|maxLevel=3|type=list|outline=false|include=.*}
+{expand}
+
+h2. Endpoints
+
+
+h3. getArchivedMinecraftVersionInfo
+{panel:title=getArchivedMinecraftVersionInfo|borderStyle=solid|borderColor=#003b6f|titleBGColor=#003b6f|titleColor=#a6b8c7|bgColor=#ffffff}
+    *Summary:* Get archived Minecraft version info
+    *Description:* Returns the archived Minecraft launcher/version JSON for an old snapshot or pre-release. The value of versionJsonId should come from the basename of the &#x60;url&#x60; field in the PrismLauncher manifest rather than being derived from the manifest &#x60;id&#x60;, because the two are not always identical.
+
+	|| HttpMethod | {status:colour=Yellow|title=get|subtle=false} |
+    || Protocol | {noformat:nopanel=true}https{noformat} |
+    || Path | {noformat:nopanel=true}/download/Minecraft-JSONs/{versionJsonId}.json{noformat} |
+    || Base Path | {noformat:nopanel=true}https://raw.githubusercontent.com{noformat} |
+    || Produces | {noformat:nopanel=true}application/json {noformat} |
+----
+h4. Parameters
+h5. Path Parameters
+        ||Name||Description||Type||Required||Default||Pattern||Enum||Example||
+        |versionJsonId |Archive.org Minecraft-JSONs filename without the &#x60;.json&#x60; suffix. For example, &#x60;b1.9-pre3&#x60;. | String | (/) |null |  |  |
+
+
+
+----
+h4. Responses
+
+    	|| Status Code | {status:colour=Green|title=200|subtle=false} |
+    	|| Message | Archived Minecraft version metadata |
+    	|| Response Type | ArchivedMinecraftVersionInfo |
+    	|| Response Model | [ArchivedMinecraftVersionInfo Model|#ArchivedMinecraftVersionInfoModelAnchor|Jump to model] |
+    	|| Response Schema | {code:collapse=true}{
+  "description" : "Archived Minecraft version metadata",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/ArchivedMinecraftVersionInfo"
+      }
+    }
+  }
+}{code} |
+       
+
+
+    	|| Status Code | {status:colour=Orange|title=404|subtle=false} |
+    	|| Message | Archived version JSON not found |
+    	|| Response Type |  |
+    	|| Response Model | [ Model|#ModelAnchor|Jump to model] |
+    	|| Response Schema | {code:collapse=true}{
+  "description" : "Archived version JSON not found"
+}{code} |
+       
+
+{panel}
+
+
+
+h3. getOldMinecraftSnapshots
+{panel:title=getOldMinecraftSnapshots|borderStyle=solid|borderColor=#003b6f|titleBGColor=#003b6f|titleColor=#a6b8c7|bgColor=#ffffff}
+    *Summary:* Get old Minecraft snapshots manifest
+    *Description:* Returns PrismLauncher&#39;s curated list of old Minecraft snapshots and pre-releases. Each entry includes the canonical Archive.org version JSON URL and the archived client JAR URL.
+
+	|| HttpMethod | {status:colour=Yellow|title=get|subtle=false} |
+    || Protocol | {noformat:nopanel=true}https{noformat} |
+    || Path | {noformat:nopanel=true}/PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json{noformat} |
+    || Base Path | {noformat:nopanel=true}https://raw.githubusercontent.com{noformat} |
+    || Produces | {noformat:nopanel=true}application/json {noformat} |
+----
+h4. Parameters
+
+
+
+----
+h4. Responses
+
+    	|| Status Code | {status:colour=Green|title=200|subtle=false} |
+    	|| Message | Old Minecraft snapshots manifest |
+    	|| Response Type | OldSnapshotsManifest |
+    	|| Response Model | [OldSnapshotsManifest Model|#OldSnapshotsManifestModelAnchor|Jump to model] |
+    	|| Response Schema | {code:collapse=true}{
+  "description" : "Old Minecraft snapshots manifest",
+  "content" : {
+    "application/json" : {
+      "schema" : {
+        "$ref" : "#/components/schemas/OldSnapshotsManifest"
+      }
+    }
+  }
+}{code} |
+       
+
+{panel}
+
+
+{anchor:models}
+h2. Models
+
+        {anchor:ArchivedMinecraftVersionInfoModelAnchor}
+        h3. ArchivedMinecraftVersionInfo
+
+        Minecraft launcher/version metadata archived by Internet Archive. Historical files vary by version, so this schema models the commonly useful launcher fields while allowing additional legacy fields.
+
+        
+        ||Field Name||Required||Type||Description||Enum||Example||
+         |id |(x) |{noformat:nopanel=true}String{noformat} |  |  | b1.9-pre3
+         |type |(x) |{noformat:nopanel=true}String{noformat} |  |  | snapshot
+         |time |(x) |{noformat:nopanel=true}String{noformat} | Version timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string. |  | 2011-10-06
+         |releaseTime |(x) |{noformat:nopanel=true}String{noformat} | Release timestamp. Archived files commonly use a plain date (e.g. &#x60;2011-10-06&#x60;) rather than a full RFC 3339 date-time, so this is modelled as a string. |  | 2011-10-06
+         |assets |(x) |{noformat:nopanel=true}String{noformat} |  |  | pre-1.6
+         |assetIndex |(x) |{noformat:nopanel=true}AssetIndex{noformat} |  |  | null
+         |mainClass |(x) |{noformat:nopanel=true}String{noformat} |  |  | net.minecraft.launchwrapper.Launch
+         |minecraftArguments |(x) |{noformat:nopanel=true}String{noformat} | Legacy launcher argument template used by older version JSON files. |  | null
+         |minimumLauncherVersion |(x) |{noformat:nopanel=true}Integer{noformat} |  |  | 4
+         |libraries |(x) |{noformat:nopanel=true}array[Library]{noformat} |  |  | null
+         
+        {anchor:AssetIndexModelAnchor}
+        h3. AssetIndex
+
+        Reference to the Minecraft asset index used by the version.
+
+        
+        ||Field Name||Required||Type||Description||Enum||Example||
+         |id |(x) |{noformat:nopanel=true}String{noformat} |  |  | pre-1.6
+         |sha1 |(x) |{noformat:nopanel=true}String{noformat} |  |  | 4759bad2824e419da9db32861fcdc3a274336532
+         |size |(x) |{noformat:nopanel=true}Long{noformat} |  |  | 73813
+         |totalSize |(x) |{noformat:nopanel=true}Long{noformat} |  |  | 49381897
+         |url |(x) |{noformat:nopanel=true}URI{noformat} |  |  | https://launchermeta.mojang.com/v1/packages/4759bad2824e419da9db32861fcdc3a274336532/pre-1.6.json
+         
+        {anchor:LibraryModelAnchor}
+        h3. Library
+
+        Library dependency of the Minecraft version. Legacy fields such as `natives`, `extract` and `rules` vary between versions and are kept loosely typed.
+
+        
+        ||Field Name||Required||Type||Description||Enum||Example||
+         |name |(x) |{noformat:nopanel=true}String{noformat} | Maven-style coordinate of the library. |  | net.minecraft:launchwrapper:1.5
+         |downloads |(x) |{noformat:nopanel=true}map[String, oas_any_type_not_mapped]{noformat} |  |  | null
+         |natives |(x) |{noformat:nopanel=true}map[String, String]{noformat} |  |  | null
+         |extract |(x) |{noformat:nopanel=true}map[String, oas_any_type_not_mapped]{noformat} |  |  | null
+         |rules |(x) |{noformat:nopanel=true}array[map[String, oas_any_type_not_mapped]]{noformat} |  |  | null
+         
+        {anchor:OldSnapshotModelAnchor}
+        h3. OldSnapshot
+
+        
+
+        
+        ||Field Name||Required||Type||Description||Enum||Example||
+         |id |(/) |{noformat:nopanel=true}String{noformat} | PrismLauncher&#39;s identifier for the Minecraft version. |  | b1_9-pre3
+         |wiki |(/) |{noformat:nopanel=true}URI{noformat} | Minecraft Wiki page for the version. |  | https://minecraft.wiki/w/Java_Edition_b1.9-pre3
+         |url |(/) |{noformat:nopanel=true}URI{noformat} | URL of the archived Minecraft version JSON. Use this value as the authoritative location of the version metadata; do not assume its filename can always be derived from &#x60;id&#x60;. |  | https://archive.org/download/Minecraft-JSONs/b1.9-pre3.json
+         |sha1 |(/) |{noformat:nopanel=true}String{noformat} | SHA-1 digest of the archived client JAR. |  | 5b7fe76a602b7511c97740e36dc25040ccb6e76b
+         |size |(/) |{noformat:nopanel=true}Long{noformat} | Size of the archived client JAR in bytes. |  | 2087104
+         |jar |(/) |{noformat:nopanel=true}URI{noformat} | Direct URL of the archived Minecraft client JAR. |  | https://archive.org/download/assets.minecraft.net-2013-11-13/assets.minecraft.net/1_9-pre3/minecraft.jar
+         
+        {anchor:OldSnapshotsManifestModelAnchor}
+        h3. OldSnapshotsManifest
+
+        
+
+        
+        ||Field Name||Required||Type||Description||Enum||Example||
+         |old_snapshots |(/) |{noformat:nopanel=true}array[OldSnapshot]{noformat} |  |  | null
+         

@@ -1,0 +1,15 @@
+Package: openapi
+Title: R Package Client for PrismLauncher Old Minecraft Snapshots
+Version: 1.0.0
+Author: person("OpenAPI Clients Factory", email = "blah+oapicf@cliffano.com", role = c("aut", "cre"))
+Maintainer: OpenAPI Clients Factory <blah+oapicf@cliffano.com>
+Description: SDK-friendly OpenAPI description for PrismLauncher's old Minecraft snapshots metadata and the corresponding archived Minecraft version JSON documents hosted by Internet Archive.
+URL: https://github.com/oapicf/prismlauncher-oldmcsnaps
+BugReports: https://github.com/oapicf/prismlauncher-oldmcsnaps/issues
+Depends: R (>= 3.3)
+Encoding: UTF-8
+License: MIT
+LazyData: true
+Suggests: testthat
+Imports: jsonlite, httr, R6, base64enc, stringr
+RoxygenNote: 7.2.1

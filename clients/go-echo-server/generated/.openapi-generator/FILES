@@ -1,0 +1,14 @@
+.docs/api/openapi.yaml
+.openapi-generator-ignore
+Dockerfile
+README.md
+go.mod
+handlers/api_default.go
+handlers/container.go
+main.go
+models/hello-world.go
+models/model_archived_minecraft_version_info.go
+models/model_asset_index.go
+models/model_library.go
+models/model_old_snapshot.go
+models/model_old_snapshots_manifest.go

@@ -1,0 +1,9 @@
+.openapi-generator-ignore
+README.md
+models/archived_minecraft_version_info.proto
+models/asset_index.proto
+models/library.proto
+models/null_map.proto
+models/old_snapshot.proto
+models/old_snapshots_manifest.proto
+services/default_service.proto

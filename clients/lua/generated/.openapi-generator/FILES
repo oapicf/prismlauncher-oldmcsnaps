@@ -1,0 +1,16 @@
+.gitignore
+.openapi-generator-ignore
+git_push.sh
+openapiclient-1.0.0-1.rockspec
+openapiclient/api/default_api.lua
+openapiclient/model/archived_minecraft_version_info.lua
+openapiclient/model/asset_index.lua
+openapiclient/model/library.lua
+openapiclient/model/old_snapshot.lua
+openapiclient/model/old_snapshots_manifest.lua
+spec/archived_minecraft_version_info_spec.lua
+spec/asset_index_spec.lua
+spec/default_api_spec.lua
+spec/library_spec.lua
+spec/old_snapshot_spec.lua
+spec/old_snapshots_manifest_spec.lua

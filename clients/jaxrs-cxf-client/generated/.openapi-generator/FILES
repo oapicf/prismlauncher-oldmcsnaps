@@ -1,0 +1,9 @@
+.openapi-generator-ignore
+pom.xml
+src/gen/java/org/openapitools/api/DefaultApi.java
+src/gen/java/org/openapitools/model/ArchivedMinecraftVersionInfo.java
+src/gen/java/org/openapitools/model/AssetIndex.java
+src/gen/java/org/openapitools/model/Library.java
+src/gen/java/org/openapitools/model/OldSnapshot.java
+src/gen/java/org/openapitools/model/OldSnapshotsManifest.java
+src/test/java/org/openapitools/api/DefaultApiTest.java

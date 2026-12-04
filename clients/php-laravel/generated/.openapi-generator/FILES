@@ -1,0 +1,14 @@
+.gitignore
+.openapi-generator-ignore
+Api/DefaultApiInterface.php
+Http/Controllers/DefaultController.php
+Model/ArchivedMinecraftVersionInfo.php
+Model/AssetIndex.php
+Model/Library.php
+Model/NoContent404.php
+Model/OldSnapshot.php
+Model/OldSnapshotsManifest.php
+README.md
+composer.json
+phpunit.xml.dist
+routes.php

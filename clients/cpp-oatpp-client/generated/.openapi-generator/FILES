@@ -1,0 +1,10 @@
+.openapi-generator-ignore
+CMakeLists.txt
+README.md
+api/DefaultApi.hpp
+main-api-client.cpp
+model/ArchivedMinecraftVersionInfo.hpp
+model/AssetIndex.hpp
+model/Library.hpp
+model/OldSnapshot.hpp
+model/OldSnapshotsManifest.hpp

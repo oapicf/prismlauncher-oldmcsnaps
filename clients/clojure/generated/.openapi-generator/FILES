@@ -1,0 +1,11 @@
+.gitignore
+.openapi-generator-ignore
+git_push.sh
+project.clj
+src/prism_launcher_old_minecraft_snapshots/api/default.clj
+src/prism_launcher_old_minecraft_snapshots/core.clj
+src/prism_launcher_old_minecraft_snapshots/specs/archived_minecraft_version_info.clj
+src/prism_launcher_old_minecraft_snapshots/specs/asset_index.clj
+src/prism_launcher_old_minecraft_snapshots/specs/library.clj
+src/prism_launcher_old_minecraft_snapshots/specs/old_snapshot.clj
+src/prism_launcher_old_minecraft_snapshots/specs/old_snapshots_manifest.clj

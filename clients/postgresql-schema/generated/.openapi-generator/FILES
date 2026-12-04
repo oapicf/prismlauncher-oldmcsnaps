@@ -1,0 +1,9 @@
+.openapi-generator-ignore
+Model/ArchivedMinecraftVersionInfo.sql
+Model/AssetIndex.sql
+Model/Library.sql
+Model/OldSnapshot.sql
+Model/OldSnapshotsManifest.sql
+README.md
+postgresql_schema.sql
+postgresql_schema_oauth2.sql

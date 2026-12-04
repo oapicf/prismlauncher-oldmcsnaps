@@ -1,0 +1,16 @@
+README.md
+pom.xml
+src/main/java/org/openapitools/OpenApiGeneratorApplication.java
+src/main/java/org/openapitools/api/consumer/DownloadServiceController.java
+src/main/java/org/openapitools/api/consumer/PrismLauncherServiceController.java
+src/main/java/org/openapitools/api/interfaces/DownloadService.java
+src/main/java/org/openapitools/api/interfaces/PrismLauncherService.java
+src/main/java/org/openapitools/api/provider/DownloadServiceImpl.java
+src/main/java/org/openapitools/api/provider/PrismLauncherServiceImpl.java
+src/main/java/org/openapitools/model/ArchivedMinecraftVersionInfo.java
+src/main/java/org/openapitools/model/AssetIndex.java
+src/main/java/org/openapitools/model/Library.java
+src/main/java/org/openapitools/model/OldSnapshot.java
+src/main/java/org/openapitools/model/OldSnapshotsManifest.java
+src/main/resources/application.yml
+src/test/java/org/openapitools/OpenApiGeneratorApplicationTests.java

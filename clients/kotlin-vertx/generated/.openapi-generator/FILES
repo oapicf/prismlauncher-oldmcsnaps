@@ -1,0 +1,11 @@
+.openapi-generator-ignore
+README.md
+pom.xml
+src/main/kotlin/org/openapitools/server/api/model/ArchivedMinecraftVersionInfo.kt
+src/main/kotlin/org/openapitools/server/api/model/AssetIndex.kt
+src/main/kotlin/org/openapitools/server/api/model/Library.kt
+src/main/kotlin/org/openapitools/server/api/model/OldSnapshot.kt
+src/main/kotlin/org/openapitools/server/api/model/OldSnapshotsManifest.kt
+src/main/kotlin/org/openapitools/server/api/verticle/DefaultApi.kt
+src/main/kotlin/org/openapitools/server/api/verticle/DefaultApiVerticle.kt
+src/main/kotlin/org/openapitools/server/api/verticle/DefaultApiVertxProxyHandler.kt

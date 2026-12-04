@@ -1,0 +1,51 @@
+{
+  "namespace": "model",
+  "type": "record",
+  "doc": "Library dependency of the Minecraft version. Legacy fields such as `natives`, `extract` and `rules` vary between versions and are kept loosely typed.",
+  "name": "Library",
+  "fields": [
+    {
+      "name": "name",
+      "type": ["null", "string"],
+      "doc": "Maven-style coordinate of the library.",
+      "default": null
+    },
+    {
+      "name": "downloads",
+      "type": ["null", {
+        "type": "map",
+        "items": "model.AnyType"
+      }],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "natives",
+      "type": ["null", {
+        "type": "map",
+        "items": "string"
+      }],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "extract",
+      "type": ["null", {
+        "type": "map",
+        "items": "model.AnyType"
+      }],
+      "doc": "",
+      "default": null
+    },
+    {
+      "name": "rules",
+      "type": ["null", {
+        "type": "array",
+        "items": "model.map"
+      }],
+      "doc": "",
+      "default": null
+    }
+  ]
+
+}
