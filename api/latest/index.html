@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="main.css">
+    <meta charset="UTF-8">
+    <title>PrismLauncher Old Minecraft Snapshots</title>
+                                                         </head>
+<body>
+<div class="container">
+    <h1>PrismLauncher Old Minecraft Snapshots</h1>
+    <p class="sw-info">
+        
+        Version: <span class="sw-info-version">0.1.0</span>
+    </p>
+    <p><p>SDK-friendly OpenAPI description for PrismLauncher&#39;s old Minecraft snapshots metadata and the corresponding archived Minecraft version JSON documents hosted by Internet Archive.</p>
+    </p>
+    
+    
+    <div id="sw-schemes" class="sw-default-value">
+        <span class="sw-default-value-header">Schemes:</span>
+        
+    </div>
+    
+        <h2 id="swagger--summary-no-tags">Summary</h2>
+        <table class="table table-bordered table-condensed swagger--summary">
+            <thead>
+            <tr>
+                <th>Path</th>
+                <th>Operation</th>
+                <th>Description</th>
+            </tr>
+            </thead>
+            <tbody>
+                    <tr>
+                            <td class="swagger--summary-path" rowspan="1">
+                                <a href="#path--download-Minecraft-JSONs--versionJsonId-.json">/download/Minecraft-JSONs/{versionJsonId}.json</a>
+                            </td>
+                        <td>
+                            <a href="#operation--download-Minecraft-JSONs--versionJsonId-.json-get">GET</a>
+                        </td>
+                        <td>
+                            <p>Get archived Minecraft version info</p>
+        
+                        </td>
+                    </tr>
+                    <tr>
+                            <td class="swagger--summary-path" rowspan="1">
+                                <a href="#path--PrismLauncher-meta-main-meta-common-mojang-minecraft-old-snapshots.json">/PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json</a>
+                            </td>
+                        <td>
+                            <a href="#operation--PrismLauncher-meta-main-meta-common-mojang-minecraft-old-snapshots.json-get">GET</a>
+                        </td>
+                        <td>
+                            <p>Get old Minecraft snapshots manifest</p>
+        
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+    
+    
+    
+    <h2>Paths</h2>
+    
+        
+        <span id="path--download-Minecraft-JSONs--versionJsonId-.json"></span>
+            <div id="operation--download-Minecraft-JSONs--versionJsonId-.json-get" class="swagger--panel-operation-get panel">
+                <div class="panel-heading">
+                    <div class="operation-summary">Get archived Minecraft version info</div>
+                    <h3 class="panel-title"><span class="operation-name">GET</span> <strong>/download/Minecraft-JSONs/{versionJsonId}.json</strong></h3>
+                </div>
+                <div class="panel-body">
+                    <section class="sw-operation-description">
+                        <p>Returns the archived Minecraft launcher/version JSON for an old snapshot or pre-release. The value of versionJsonId should come from the basename of the <code>url</code> field in the PrismLauncher manifest rather than being derived from the manifest <code>id</code>, because the two are not always identical.</p>
+            
+                    </section>
+            
+                    
+                        <section class="sw-request-params">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th class="sw-param-name"></th>
+                                    <th class="sw-param-description"></th>
+                                    <th class="sw-param-type"></th>
+                                    <th class="sw-param-data-type"></th>
+                                    <th class="sw-param-annotation"></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                        <tr>
+                                            <td>
+                                                versionJsonId
+                                            </td>
+                                            <td><p>Archive.org Minecraft-JSONs filename without the <code>.json</code> suffix. For example, <code>b1.9-pre3</code>.</p>
+                                        </td>
+                                            <td>path</td>
+                                            <td>
+                                        <span class="json-property-type">object</span>
+                                        <span class="json-property-range" title="Value limits"></span>
+                                        
+                                            </td>
+                                            <td>
+                                                    <span class="json-property-required"></span>
+                                            </td>
+                                        </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    
+                        <section class="sw-responses">
+                    
+                            <dl>
+                                    <dt class="sw-response-200">
+                                        200 OK
+                                    
+                                    </dt>
+                                    <dd class="sw-response-200">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <p>Archived Minecraft version metadata</p>
+                                            
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                
+                                                <div class="col-md-6 sw-response-model">
+                                            </div>
+                                            
+                                            </div>                </dd>
+                                    <dt class="sw-response-404">
+                                        404 Not Found
+                                    
+                                    </dt>
+                                    <dd class="sw-response-404">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <p>Archived version JSON not found</p>
+                                            
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                
+                                                <div class="col-md-6 sw-response-model">
+                                            </div>
+                                            
+                                            </div>                </dd>
+                            </dl>
+                        </section>
+                </div>
+            </div>
+        
+        <span id="path--PrismLauncher-meta-main-meta-common-mojang-minecraft-old-snapshots.json"></span>
+            <div id="operation--PrismLauncher-meta-main-meta-common-mojang-minecraft-old-snapshots.json-get" class="swagger--panel-operation-get panel">
+                <div class="panel-heading">
+                    <div class="operation-summary">Get old Minecraft snapshots manifest</div>
+                    <h3 class="panel-title"><span class="operation-name">GET</span> <strong>/PrismLauncher/meta/main/meta/common/mojang-minecraft-old-snapshots.json</strong></h3>
+                </div>
+                <div class="panel-body">
+                    <section class="sw-operation-description">
+                        <p>Returns PrismLauncher&#39;s curated list of old Minecraft snapshots and pre-releases. Each entry includes the canonical Archive.org version JSON URL and the archived client JAR URL.</p>
+            
+                    </section>
+            
+                    
+                    
+                        <section class="sw-responses">
+                    
+                            <dl>
+                                    <dt class="sw-response-200">
+                                        200 OK
+                                    
+                                    </dt>
+                                    <dd class="sw-response-200">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <p>Old Minecraft snapshots manifest</p>
+                                            
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                
+                                                <div class="col-md-6 sw-response-model">
+                                            </div>
+                                            
+                                            </div>                </dd>
+                            </dl>
+                        </section>
+                </div>
+            </div>
+    
+     
+    
+                       
+    
+</div>
+
+</body>
+</html>
