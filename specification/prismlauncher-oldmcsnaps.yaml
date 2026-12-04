@@ -140,21 +140,92 @@ components:
           example: b1.9-pre3
         type:
           type: string
-          example: old_beta
+          example: snapshot
         time:
           type: string
-          format: date-time
+          description: >-
+            Version timestamp. Archived files commonly use a plain date
+            (e.g. `2011-10-06`) rather than a full RFC 3339 date-time, so this
+            is modelled as a string.
+          example: '2011-10-06'
         releaseTime:
           type: string
-          format: date-time
+          description: >-
+            Release timestamp. Archived files commonly use a plain date
+            (e.g. `2011-10-06`) rather than a full RFC 3339 date-time, so this
+            is modelled as a string.
+          example: '2011-10-06'
         assets:
           type: string
+          example: pre-1.6
         assetIndex:
           $ref: '#/components/schemas/AssetIndex'
         mainClass:
           type: string
-          example: net.minecraft.client.Minecraft
+          example: net.minecraft.launchwrapper.Launch
         minecraftArguments:
           type: string
           description: Legacy launcher argument template used by older version JSON files.
         minimumLauncherVersion:
+          type: integer
+          example: 4
+        libraries:
+          type: array
+          items:
+            $ref: '#/components/schemas/Library'
+      additionalProperties: true
+
+    AssetIndex:
+      type: object
+      description: Reference to the Minecraft asset index used by the version.
+      properties:
+        id:
+          type: string
+          example: pre-1.6
+        sha1:
+          type: string
+          pattern: '^[0-9a-fA-F]{40}$'
+          example: 4759bad2824e419da9db32861fcdc3a274336532
+        size:
+          type: integer
+          format: int64
+          minimum: 0
+          example: 73813
+        totalSize:
+          type: integer
+          format: int64
+          minimum: 0
+          example: 49381897
+        url:
+          type: string
+          format: uri
+          example: https://launchermeta.mojang.com/v1/packages/4759bad2824e419da9db32861fcdc3a274336532/pre-1.6.json
+      additionalProperties: true
+
+    Library:
+      type: object
+      description: >-
+        Library dependency of the Minecraft version. Legacy fields such as
+        `natives`, `extract` and `rules` vary between versions and are kept
+        loosely typed.
+      properties:
+        name:
+          type: string
+          description: Maven-style coordinate of the library.
+          example: net.minecraft:launchwrapper:1.5
+        downloads:
+          type: object
+          additionalProperties: true
+        natives:
+          type: object
+          additionalProperties:
+            type: string
+        extract:
+          type: object
+          additionalProperties: true
+        rules:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+      additionalProperties: true
