@@ -87,7 +87,7 @@ describe('prismlauncher old minecraft snapshots', function() {
         }
       }
     };
-    api.getArchivedMinecraftVersionInfo('b1.9-pre3', callback);
+    api.getArchivedMinecraftVersionInfo('b1.9-pre3', {}, callback);
   });
 
   it('should get archived minecraft version info for a manifest entry', function(done) {
@@ -98,7 +98,7 @@ describe('prismlauncher old minecraft snapshots', function() {
       const oldSnapshot = manifest.old_snapshots[0];
       const versionJsonId = versionJsonIdFromUrl(oldSnapshot.url);
       console.log('manifest id: ' + oldSnapshot.id + ', version JSON id: ' + versionJsonId);
-      api.getArchivedMinecraftVersionInfo(versionJsonId, function(error, data, response) {
+      api.getArchivedMinecraftVersionInfo(versionJsonId, {}, function(error, data, response) {
         if (error) {
           return done(error);
         }
