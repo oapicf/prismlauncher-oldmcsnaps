@@ -1,6 +1,6 @@
 {
   "artifactId": "prismlauncheroldmcsnaps",
-  "artifactVersion": "0.9.0-pre.0",
+  "artifactVersion": "0.2.0",
   "artifactUrl": "https://github.com/oapicf/prismlauncher-oldmcsnaps",
   "artifactDescription": "A set of generated client libraries for Site24x7 Users API from their OpenAPI v3 specification",
   "groupId": "com.github.oapicf",
