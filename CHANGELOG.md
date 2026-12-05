@@ -6,9 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-
 ### Fixed
 - Fix Ruby publishing
+- Fix deps-extra-apt via Swaggy C 6.9.0
 
 ## 0.2.0 - 2026-12-05
 ### Added
