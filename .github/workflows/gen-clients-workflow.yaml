@@ -23,7 +23,7 @@ jobs:
           # TODO: replace /root with studio-user's home when available
           extra_path: '/root/.cargo/bin:/root/.local/bin:/root/go/bin:/opt/poetry-venv/bin:/opt/poetry/bin:/usr/local/go/bin:/usr/local/maven/bin:/usr/local/node/bin:/usr/local/openjdk-jdk/bin'
           env_file: '/tmp/.env'
-      - uses: cliffano/save-changes-action@422c9bac1b95ead2b5739382d7f6d18bc53aefa3 # v2.0.0
+      - uses: cliffano/save-changes-action@6544a7118505e9b97c5b0d4a811a6f2a31f2a12e # v2.1.0
         with:
           github_token: ${{ secrets.OAPICF_GITHUB_TOKEN }}
           message: 'Generate all API clients'
